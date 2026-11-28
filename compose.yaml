@@ -1,0 +1,15 @@
+name: notchfolio-203
+services:
+  workbench:
+    build: .
+    image: notchfolio-inspection:203
+    init: true
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:${NOTCHFOLIO_PORT:-8295}:8080"
+    environment:
+      NOTCHFOLIO_DATA: /data
+    volumes:
+      - survey-evidence:/data
+volumes:
+  survey-evidence:
