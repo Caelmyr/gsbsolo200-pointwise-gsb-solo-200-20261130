@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, ring_receipts, ring_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
+from . import colour, colour_change, cover, contours, inlets, lineaments, ring_receipts, ring_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, tonearm, transects
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -49,6 +49,8 @@ TOOLS = OrderedDict([
                                {"cell_px":14}, "selection", "Lab lightness")),
     ("paper-change", Operation("Paired ring stock change", "Ring stock", 2, 2, "polygon", ring_stock.paper_change,
                                 {"paper_change_limit":.09}, "selection", "linear light difference")),
+    ("tonearm-alignment", Operation("Tonearm alignment workstation", "Ring stock", 1, 1, "none", tonearm.tonearm_alignment,
+                                     {"marker_gap":60,"guarantee":"both"}, "selection", "tracking angle degrees")),
     ("transect", Operation("Cross-boundary profile", "Inspection scan", 1, 1, "line", transects.transect,
                           {"spacing_mm": .012, "half_width_mm": .024, "blue_trace_threshold": .02, "min_change": .019}, "edge", "relative cue")),
     ("boundary-compare", Operation("Compare boundary transects", "Inspection scan", 2, 2, "line", transects.boundary_difference,
