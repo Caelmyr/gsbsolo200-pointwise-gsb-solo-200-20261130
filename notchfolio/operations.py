@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, ring_receipts, ring_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
+from . import colour, colour_change, cover, contours, inlets, lineaments, ring_receipts, ring_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, section_order, texture, transects
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -103,6 +103,10 @@ TOOLS = OrderedDict([
                             {"reference_area_mm2":.55,"minimum_coverage":.75}, "selection", "linear luma")),
     ("distance", Operation("Measured section distance", "Scale", 1, 1, "line", scale.distance_read,
                           {"spacing_mm":.012}, None, "linear luma")),
+    ("section-pair", Operation("Section scale pair cross-check", "Scale", 1, 1, "none", section_order.section_pair_assessment,
+                            {}, "section_choice", "dual mm/px pair")),
+    ("section-return", Operation("Section clamp return verification", "Scale", 1, 1, "none", section_order.section_return_assessment,
+                             {}, "section_choice", "mm return")),
     ("objects", Operation("Measured footprint shapes", "Inspection scan", 1, 1, "polygon", objects.outlines,
                           {"descriptor":"blue_trace","threshold":.041,"min_pixels":12}, "selection", "relative cue")),
     ("margin", Operation("Footprint inner support", "Inspection scan", 1, 1, "polygon", objects.footprint_core,

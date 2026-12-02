@@ -1,0 +1,16 @@
+ * Serving Flask app 'web'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8295
+ * Running on http://10.231.240.129:8295
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [02/Dec/2026 03:49:23] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:23] "GET /assets/section_pair.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:23] "GET /assets/section-example.json HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:23] "GET /assets/survey.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:23] "GET /api/workspaces HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:34] "[35m[1mPOST /api/section-orders/85c2585a908443bc9f1ad1d3eaaf7ab4/return HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 03:49:34] "GET /api/section-orders/139ee561d57a4ff2884e02eee6a7df05 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:49:34] "GET /api/results/579fe6b685894c19ab8246011a29f186/view.png?layer=section_choice HTTP/1.1" 200 -

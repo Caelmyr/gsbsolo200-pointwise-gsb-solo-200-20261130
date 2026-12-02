@@ -1,0 +1,19 @@
+{
+  "length_mm": 264.743,
+  "candidate_id": "CD",
+  "end_witness": {
+    "0": true,
+    "1": true
+  },
+  "witness_photos": [
+    {
+      "name": "clamp-return-end-A.png",
+      "sha256": "fixture"
+    },
+    {
+      "name": "clamp-return-end-B.png",
+      "sha256": "fixture"
+    }
+  ],
+  "note": "Same-grid re-photo of the clamped ruler; single reported both-end length."
+}

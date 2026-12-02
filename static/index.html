@@ -7,6 +7,7 @@
   <title>NotchFolio · Annular sample inspection</title>
   <link rel="stylesheet" href="/assets/survey.css">
   <script src="/assets/survey.js" defer></script>
+  <script src="/assets/section_pair.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -39,6 +40,7 @@
       <nav class="tabs" aria-label="Workbench views">
         <button id="measure-tab" aria-current="page">Measure</button>
         <button id="results-tab">Saved findings <span id="result-count"></span></button>
+        <button id="section-tab">Section pair</button>
         <button id="exchange-tab">Exchange</button>
       </nav>
       <section id="measure-panel">
@@ -93,6 +95,37 @@
             <label>Table<select id="table-choice"></select></label><a id="download-table">Download table</a>
           </div>
         </article>
+      </section>
+      <section id="section-panel" hidden>
+        <section class="section-head">
+          <h2>Section scale pair · 双轴尺交叉核验与单次夹尺派量</h2>
+          <p>同一张原图、同一对横竖换算 (sx, sy)：斜尺实长区间按直角合成约束 → 保留全部仍相容的换算对 → 孔距可能区间宽度 ≤ 0.10 mm 且双点有原证才签 → 单选一个黑色原位夹尺对，并按全部可行换算下的回尺可能读数承诺。外测回照与一口报数在本面板登记，只认当时派量的两个原位。</p>
+        </section>
+        <div class="sp-context">
+          <label>Survey<select id="sp-survey" aria-label="Section pair survey"></select></label>
+          <label>Original photo capture<select id="sp-capture" aria-label="Original capture"></select></label>
+          <button id="sp-refresh" type="button">Refresh</button>
+          <span id="sp-context-note" class="sp-note"></span>
+        </div>
+        <div class="sp-layout">
+          <div class="sp-card">
+            <h3>1 · 工单规格 JSON（点读端点 + 工卡实长上下限 + 目标孔距 + 黑色原位候选）</h3>
+            <p class="sp-hint">每根斜尺填 <code>points</code> 两端像素坐标与 <code>length_min_mm / length_max_mm</code>，并置 <code>both_ends_photo:true</code>；两个孔距目标用 <code>axis:"horizontal"/"vertical"</code> 与 <code>both_points_evidence:true</code>；候选夹尺对放 <code>clamp_candidates</code>，参与开单的旧尺端放 <code>old_order_endpoints</code>。</p>
+            <textarea id="sp-spec" rows="15" spellcheck="false" placeholder='{"order_id":"...","scale_domain":[1,2],"width_gate_mm":0.10,"rulers":[...],"targets":[...],"clamp_candidates":[...],"old_order_endpoints":[...]}'></textarea>
+            <div class="sp-actions">
+              <button id="sp-example" type="button">Load verified example</button>
+              <button id="sp-analyze" type="button">Evaluate</button>
+              <button id="sp-save" type="button" class="primary">Save finding</button>
+            </div>
+            <p id="sp-status" class="sp-status" aria-live="polite"></p>
+            <div id="sp-analysis"></div>
+          </div>
+          <div class="sp-card">
+            <h3>2 · 已存工单：重开看实选、实尺、缺证，并登记外测回尺</h3>
+            <div id="sp-orders" class="sp-orders"></div>
+            <div id="sp-order-detail"></div>
+          </div>
+        </div>
       </section>
       <section id="exchange-panel" hidden>
         <section class="section-head"><h2>Evidence exchange</h2><p>Package selected findings with their source photographs for a field handoff.</p></section>

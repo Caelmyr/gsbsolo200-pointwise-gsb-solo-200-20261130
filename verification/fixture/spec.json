@@ -1,0 +1,177 @@
+{
+  "order_id": "BIND-JIG-REPOSITION-20",
+  "title": "Binding drill jig after camera move - dual-axis section pair",
+  "scale_domain": [
+    1.0,
+    2.0
+  ],
+  "width_gate_mm": 0.1,
+  "endpoint_match_tol_px": 2.0,
+  "rulers": [
+    {
+      "id": "R1",
+      "label": "Diagonal work-card ruler R1",
+      "points": [
+        [
+          110,
+          110
+        ],
+        [
+          300,
+          250
+        ]
+      ],
+      "length_min_mm": 343.781,
+      "length_max_mm": 343.911,
+      "both_ends_photo": true,
+      "note": "work-card limits around true 343.831 mm"
+    },
+    {
+      "id": "R2",
+      "label": "Diagonal work-card ruler R2",
+      "points": [
+        [
+          640,
+          100
+        ],
+        [
+          880,
+          240
+        ]
+      ],
+      "length_min_mm": 394.515,
+      "length_max_mm": 394.645,
+      "both_ends_photo": true,
+      "note": "work-card limits around true 394.565 mm"
+    },
+    {
+      "id": "R3",
+      "label": "Diagonal work-card ruler R3",
+      "points": [
+        [
+          150,
+          500
+        ],
+        [
+          430,
+          600
+        ]
+      ],
+      "length_min_mm": 405.94,
+      "length_max_mm": 406.07,
+      "both_ends_photo": true,
+      "note": "work-card limits around true 405.990 mm"
+    }
+  ],
+  "targets": [
+    {
+      "id": "H",
+      "label": "Horizontal drill-hole spacing",
+      "axis": "horizontal",
+      "points": [
+        [
+          500,
+          400
+        ],
+        [
+          690,
+          400
+        ]
+      ],
+      "both_points_evidence": true
+    },
+    {
+      "id": "V",
+      "label": "Vertical drill-hole spacing",
+      "axis": "vertical",
+      "points": [
+        [
+          380,
+          280
+        ],
+        [
+          380,
+          470
+        ]
+      ],
+      "both_points_evidence": true
+    }
+  ],
+  "clamp_candidates": [
+    {
+      "id": "CD",
+      "label": "Black in-situ pair PA-PB (diagonal)",
+      "points": [
+        [
+          720,
+          500
+        ],
+        [
+          850,
+          620
+        ]
+      ],
+      "black_in_situ": true,
+      "evidence": true
+    },
+    {
+      "id": "CH",
+      "label": "Black in-situ pair PC-PD (horizontal)",
+      "points": [
+        [
+          120,
+          660
+        ],
+        [
+          260,
+          660
+        ]
+      ],
+      "black_in_situ": true,
+      "evidence": true
+    },
+    {
+      "id": "CV",
+      "label": "Black in-situ pair PE-PF (vertical)",
+      "points": [
+        [
+          520,
+          520
+        ],
+        [
+          520,
+          660
+        ]
+      ],
+      "black_in_situ": true,
+      "evidence": true
+    },
+    {
+      "id": "COLD",
+      "label": "Old opening ruler ends PG-PH",
+      "points": [
+        [
+          60,
+          60
+        ],
+        [
+          210,
+          210
+        ]
+      ],
+      "black_in_situ": true,
+      "evidence": true
+    }
+  ],
+  "old_order_endpoints": [
+    [
+      60,
+      60
+    ],
+    [
+      210,
+      210
+    ]
+  ],
+  "note": "Synthetic verification fixture; scales ground truth sx=1.32 sy=1.68."
+}

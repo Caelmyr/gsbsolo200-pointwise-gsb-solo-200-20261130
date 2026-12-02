@@ -1,0 +1,31 @@
+PASS A region retained 
+PASS A sx range [1,1.1] [1.0, 1.1]
+PASS A H interval [100,110] width 10 {'id': 'H', 'label': 'horizontal hole distance', 'axis': 'horizontal', 'span_px': 100.0, 'cross_axis_px': 0.0, 'interval_min_mm': 100.0, 'interval_max_mm': 110.0, 'interval_width_mm': 10.0, 'gate_mm': 0.1, 'both_points_evidence': True, 'pixel_evidence_ok': None, 'signable_now': False, 'deficiency': 'Possible interval width 10.0000 mm exceeds the 0.10 mm gate'}
+PASS A H not signable (width>0.10) 
+PASS B truth pair retained Ltrue=214.009
+PASS B polygon non-degenerate [[1.0, 3.58214], [1.0, 3.57786], [3.57786, 1.0], [3.58214, 1.0]]
+PASS C status contradiction contradiction
+PASS C no chosen candidate 
+PASS C all singles plausible 
+PASS C all pairs plausible [{'rulers': ['RH', 'RV'], 'common_pair': True}, {'rulers': ['RH', 'RD'], 'common_pair': True}, {'rulers': ['RV', 'RD'], 'common_pair': True}]
+PASS C minimal conflict is all three ['RH', 'RV', 'RD']
+PASS C targets not signable 
+PASS D status committed assignment_committed This one clamp pair robustly covers BOTH hole distances: every compatible return reading keeps each interval within the gate.
+PASS D forbidden old-end candidate excluded 
+PASS D chooses an eligible candidate chosen=CV
+PASS D chosen is the top-ranked candidate ['CV', 'CD', 'CH']
+PASS D diagonal CD itself robustly covers both {'id': 'CD', 'label': 'black diagonal A-B', 'points': [[700.0, 480.0], [820.0, 600.0]], 'pixels': 169.71, 'eligible': True, 'excluded_reason': None, 'return_range_mm': [255.0664, 255.18], 'worst_width_h_mm': 0.0243, 'worst_width_v_mm': 0.0213, 'covers_after_return': 'horizontal, vertical', 'chosen': False}
+PASS D promises both axes ['horizontal', 'vertical']
+PASS D commitment H can_commit {'target_id': 'H', 'axis': 'horizontal', 'label': 'horizontal hole spacing', 'original_interval_mm': [139.9804, 140.02], 'original_width_mm': 0.0396, 'signable_from_original': True, 'promised_after_return': True, 'worst_post_return_width_mm': 0.022, 'gate_mm': 0.1, 'can_commit': True, 'what_is_missing': None}
+PASS D commitment V can_commit {'target_id': 'V', 'axis': 'vertical', 'label': 'vertical hole spacing', 'original_interval_mm': [159.9193, 160.0798], 'original_width_mm': 0.1605, 'signable_from_original': False, 'promised_after_return': True, 'worst_post_return_width_mm': 0.0, 'gate_mm': 0.1, 'can_commit': True, 'what_is_missing': 'original interval width 0.1605 mm > 0.1'}
+PASS D return verified_signed Return length supports the original conversion; fulfilled signatures: H, V.
+PASS D return fulfils both axes [{"target_id": "H", "axis": "horizontal", "label": "horizontal hole spacing", "credible_range_mm": [139.9891, 140.0111], "interval_width_mm": 0.022, "gate_mm": 0.1, "promised": true, "evidence_ok": true, "fulfilled_signature": true, "signed": {"range_mm": [139.9891, 140.0111], "width_mm": 0.022, "nominal_mm": 140.0, "signed_value_mm": 140.0}, "signature_allowed": true, "note": "Signed from the same refined shared pair."}, {"target_id": "V", "axis": "vertical", "label": "vertical hole spacing", "credible_range_mm": [160.0, 160.0], "interval_width_mm": 0.0, "gate_mm": 0.1, "promised": true, "evidence_ok": true, "fulfilled_signature": true, "signed": {"range_mm": [160.0, 160.0], "width_mm": 0.0, "nominal_mm": 160.0, "signed_value_mm": 160.0}, "signature_allowed": true, "note": "Signed from the same refined shared pair."}]
+PASS D return H width<=0.10 {'target_id': 'H', 'axis': 'horizontal', 'label': 'horizontal hole spacing', 'credible_range_mm': [139.9891, 140.0111], 'interval_width_mm': 0.022, 'gate_mm': 0.1, 'promised': True, 'evidence_ok': True, 'fulfilled_signature': True, 'signed': {'range_mm': [139.9891, 140.0111], 'width_mm': 0.022, 'nominal_mm': 140.0, 'signed_value_mm': 140.0}, 'signature_allowed': True, 'note': 'Signed from the same refined shared pair.'}
+PASS D return V width<=0.10 {'target_id': 'V', 'axis': 'vertical', 'label': 'vertical hole spacing', 'credible_range_mm': [160.0, 160.0], 'interval_width_mm': 0.0, 'gate_mm': 0.1, 'promised': True, 'evidence_ok': True, 'fulfilled_signature': True, 'signed': {'range_mm': [160.0, 160.0], 'width_mm': 0.0, 'nominal_mm': 160.0, 'signed_value_mm': 160.0}, 'signature_allowed': True, 'note': 'Signed from the same refined shared pair.'}
+PASS D wrong positions rejected wrong_positions
+PASS D missing end awaits supplement awaiting_supplement
+PASS D incompatible return rejected return_incompatible
+PASS E unphotographed rulers excluded -> incomplete incomplete_evidence
+PASS E no chosen candidate 
+
+SELFTEST OK: all property checks passed

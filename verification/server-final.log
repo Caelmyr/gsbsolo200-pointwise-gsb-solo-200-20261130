@@ -1,0 +1,37 @@
+ * Serving Flask app 'web'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8295
+ * Running on http://10.231.240.129:8295
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /assets/survey.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /assets/survey.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /assets/section_pair.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /api/tools HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /api/workspaces HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /api/workspaces HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /api/workspaces/04b0e7ad2b9e4d428234cf55add8fe5f HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:45] "GET /api/workspaces/04b0e7ad2b9e4d428234cf55add8fe5f/section-orders HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces/04b0e7ad2b9e4d428234cf55add8fe5f HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces/04b0e7ad2b9e4d428234cf55add8fe5f/section-orders HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces/1e717667a12548b6817b48514429f67c HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces/1e717667a12548b6817b48514429f67c HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/captures/4dd22fdd436845dbbac9e89d0706d8cb/spots HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces/1e717667a12548b6817b48514429f67c/section-orders HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/captures/4dd22fdd436845dbbac9e89d0706d8cb/view.png?view=original&palette=relief HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/workspaces/1e717667a12548b6817b48514429f67c/results HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /api/captures/4dd22fdd436845dbbac9e89d0706d8cb/view.png?view=original HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "GET /assets/section-example.json HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:46] "POST /api/workspaces/1e717667a12548b6817b48514429f67c/section-order/analyze HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:47] "GET /api/section-orders/cca82e52dccc45a6a152a7fa40e9dbcf HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:54:58] "[35m[1mPOST /api/section-orders/cca82e52dccc45a6a152a7fa40e9dbcf/return HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 03:55:43] "[35m[1mPOST /api/workspaces/1e717667a12548b6817b48514429f67c/measure HTTP/1.1[0m" 201 -
+127.0.0.1 - - [02/Dec/2026 03:55:43] "POST /api/results/5997187bbd3240a0b0945d5797fc0412/reproduce HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:55:43] "GET /api/results/5997187bbd3240a0b0945d5797fc0412 HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:56:17] "GET /api/workspaces/04b0e7ad2b9e4d428234cf55add8fe5f/section-orders HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:56:17] "GET /api/workspaces/1e717667a12548b6817b48514429f67c/section-orders HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 03:57:15] "GET /health HTTP/1.1" 200 -

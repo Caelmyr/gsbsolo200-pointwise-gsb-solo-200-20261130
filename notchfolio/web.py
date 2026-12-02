@@ -2,6 +2,7 @@
 
 from io import BytesIO
 from pathlib import Path
+import hashlib
 import os
 import json
 import re
@@ -24,6 +25,11 @@ from .reviews import change_status, review_directory
 from .spot_sheet import contact_sheet, replay_spots
 from .store import BrokenEvidence, MissingRecord, StaleRecord, WorkspaceStore
 from .values import InputError, boolean, integer, mapping, sequence, text_value
+from .dual_scale import analyze_order, verify_return
+from .section_order import (
+    SECTION_PAIR_OPERATION, SECTION_RETURN_OPERATION, SectionOrderRegistry,
+    section_pair_assessment, section_return_assessment,
+)
 
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
@@ -323,6 +329,119 @@ def create_app(data_root=None):
         store.find_workspace(workspace_id)
         result = search_saved(store, workspace_id, request.args)
         return jsonify(result | {"groups": GROUPS, "review_options": REVIEW_OPTIONS})
+
+    # -- Dual-axis section pair cross-check / single clamp assignment ---------
+
+    def _section_spec(data):
+        spec = data.get("spec", data) if isinstance(data, dict) else data
+        if not isinstance(spec, dict):
+            raise InputError("The request must contain an order specification object.")
+        return spec
+
+    def _section_registry():
+        return SectionOrderRegistry(store.root)
+
+    @app.post("/api/workspaces/<workspace_id>/section-order/analyze")
+    def section_order_analyze(workspace_id):
+        store.find_workspace(workspace_id)
+        data = payload()
+        spec = _section_spec(data)
+        frame = None
+        capture_id = data.get("capture_id") if isinstance(data, dict) else None
+        if capture_id:
+            handle = store.find_capture(capture_id, workspace_id)
+            frame = store.load_frame(handle)
+        return jsonify(report=analyze_order(spec, frame))
+
+    @app.post("/api/workspaces/<workspace_id>/section-order/save")
+    def section_order_save(workspace_id):
+        store.find_workspace(workspace_id)
+        data = payload()
+        spec = _section_spec(data)
+        capture_id = data.get("capture_id")
+        handle = store.find_capture(capture_id, workspace_id) if capture_id else None
+        frame = store.load_frame(handle) if handle is not None else None
+        finding = None
+        if handle is not None:
+            report, arrays = section_pair_assessment(frame, spec)
+            finding = store.create_result(
+                workspace_id, SECTION_PAIR_OPERATION, [handle], spec, report, arrays
+            )
+            analysis = report
+        else:
+            analysis = analyze_order(spec, None)
+        registry = _section_registry()
+        order = registry.create(
+            workspace_id=workspace_id, capture_id=capture_id, spec=spec, analysis=analysis,
+            phase="assigned", result_id=finding.id if finding is not None else None,
+            code=str(spec.get("order_id", "")),
+        )
+        return jsonify(order=order, finding=finding.public() if finding is not None else None), 201
+
+    @app.get("/api/workspaces/<workspace_id>/section-orders")
+    def section_order_list(workspace_id):
+        store.find_workspace(workspace_id)
+        return jsonify(orders=_section_registry().list_for_workspace(workspace_id))
+
+    @app.get("/api/section-orders/<order_id>")
+    def section_order_read(order_id):
+        return jsonify(order=_section_registry().get(order_id))
+
+    @app.post("/api/section-orders/<order_id>/return")
+    def section_order_return(order_id):
+        registry = _section_registry()
+        order = registry.get(order_id)
+        if request.files:
+            raw = request.form.get("payload")
+            if not raw:
+                raise InputError("Send the return reading as JSON in the 'payload' form field.")
+            try:
+                return_input = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                raise InputError("The return payload is not valid JSON.") from exc
+            photos = []
+            for slot, field_name in ((0, "end_0_photo"), (1, "end_1_photo"), (2, "return_photo")):
+                upload = request.files.get(field_name)
+                if upload is None or not upload.filename:
+                    continue
+                blob = upload.stream.read(18 * 1024**2 + 1)
+                if len(blob) > 18 * 1024**2:
+                    raise InputError("A return photograph exceeds the allowed request size.")
+                digest = hashlib.sha256(blob).hexdigest()
+                safe_name = re.sub(r"[^A-Za-z0-9_.-]+", "-", upload.filename)[:80] or "return-photo"
+                destination = registry.evidence_dir(order_id) / f"{digest[:16]}-{safe_name}"
+                if not destination.exists():
+                    destination.write_bytes(blob)
+                photos.append({"slot": slot, "name": upload.filename, "sha256": digest,
+                               "stored": destination.name})
+            if photos:
+                return_input.setdefault("witness_photos", []).extend(photos)
+        else:
+            return_input = payload()
+        if not isinstance(return_input, dict):
+            raise InputError("The return reading must be a JSON object.")
+
+        handle = None
+        frame = None
+        if order["capture_id"]:
+            handle = store.find_capture(order["capture_id"], order["workspace_id"])
+            frame = store.load_frame(handle)
+        finding = None
+        if handle is not None:
+            report, arrays = section_return_assessment(
+                frame, {"spec": order["spec"], "return": return_input}
+            )
+            finding = store.create_result(
+                order["workspace_id"], SECTION_RETURN_OPERATION, [handle],
+                {"spec": order["spec"], "return": return_input}, report, arrays,
+            )
+            return_report = report
+        else:
+            return_report = verify_return(order["spec"], return_input, None)
+        updated = registry.record_return(
+            order_id, return_input, return_report, result_id=finding.id if finding is not None else None
+        )
+        return jsonify(order=updated, finding=finding.public() if finding is not None else None), 201
 
     @app.post("/api/exchange/restore")
     def exchange_restore():

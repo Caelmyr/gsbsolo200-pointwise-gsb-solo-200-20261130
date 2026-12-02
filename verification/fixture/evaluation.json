@@ -1,0 +1,442 @@
+{
+  "title": "Section scale pair cross-check & clamp assignment",
+  "status": "assignment_committed",
+  "statistics": {
+    "rulers_tested": 3,
+    "rulers_adopted": 3,
+    "rulers_excluded": 0,
+    "feasible_pair_region": true,
+    "sampled_pairs": 6,
+    "targets": 2,
+    "targets_signable_now": 0,
+    "clamp_candidates": 4,
+    "clamp_eligible": 3,
+    "width_gate_mm": 0.1,
+    "chosen_candidate": "CV",
+    "promised_axes": "horizontal,vertical"
+  },
+  "scale_domain_mm_per_px": [
+    1.0,
+    2.0
+  ],
+  "ruler_rows": [
+    {
+      "id": "R1",
+      "label": "Diagonal work-card ruler R1",
+      "dx_px": 190.0,
+      "dy_px": 140.0,
+      "pixels": 236.01,
+      "length_min_mm": 343.781,
+      "length_max_mm": 343.911,
+      "both_ends_photo": true,
+      "adopted": true,
+      "single_ruler_feasible": true,
+      "endpoint_support": [
+        1.0,
+        1.0
+      ],
+      "endpoint_luminance": [
+        12.0,
+        12.0
+      ]
+    },
+    {
+      "id": "R2",
+      "label": "Diagonal work-card ruler R2",
+      "dx_px": 240.0,
+      "dy_px": 140.0,
+      "pixels": 277.85,
+      "length_min_mm": 394.515,
+      "length_max_mm": 394.645,
+      "both_ends_photo": true,
+      "adopted": true,
+      "single_ruler_feasible": true,
+      "endpoint_support": [
+        1.0,
+        1.0
+      ],
+      "endpoint_luminance": [
+        12.0,
+        12.0
+      ]
+    },
+    {
+      "id": "R3",
+      "label": "Diagonal work-card ruler R3",
+      "dx_px": 280.0,
+      "dy_px": 100.0,
+      "pixels": 297.32,
+      "length_min_mm": 405.94,
+      "length_max_mm": 406.07,
+      "both_ends_photo": true,
+      "adopted": true,
+      "single_ruler_feasible": true,
+      "endpoint_support": [
+        1.0,
+        1.0
+      ],
+      "endpoint_luminance": [
+        12.0,
+        12.0
+      ]
+    }
+  ],
+  "excluded_rulers": [],
+  "pair_compatibility": [
+    {
+      "rulers": [
+        "R1",
+        "R2"
+      ],
+      "common_pair": true
+    },
+    {
+      "rulers": [
+        "R1",
+        "R3"
+      ],
+      "common_pair": true
+    },
+    {
+      "rulers": [
+        "R2",
+        "R3"
+      ],
+      "common_pair": true
+    }
+  ],
+  "feasible_pairs": {
+    "retained": true,
+    "pair_count_sampled": 6,
+    "sx_range_mm_per_px": [
+      1.319564,
+      1.320519
+    ],
+    "sy_range_mm_per_px": [
+      1.678728,
+      1.681466
+    ],
+    "polygon_uv": [
+      [
+        1.741974,
+        2.821652
+      ],
+      [
+        1.742173,
+        2.821069
+      ],
+      [
+        1.74377,
+        2.818126
+      ],
+      [
+        1.74306,
+        2.823695
+      ],
+      [
+        1.742786,
+        2.8245
+      ],
+      [
+        1.74125,
+        2.827329
+      ]
+    ],
+    "samples": [
+      {
+        "sx": 1.319839,
+        "sy": 1.679777,
+        "u": 1.741974,
+        "v": 2.821652
+      },
+      {
+        "sx": 1.319914,
+        "sy": 1.679604,
+        "u": 1.742173,
+        "v": 2.821069
+      },
+      {
+        "sx": 1.320519,
+        "sy": 1.678728,
+        "u": 1.74377,
+        "v": 2.818126
+      },
+      {
+        "sx": 1.32025,
+        "sy": 1.680385,
+        "u": 1.74306,
+        "v": 2.823695
+      },
+      {
+        "sx": 1.320146,
+        "sy": 1.680625,
+        "u": 1.742786,
+        "v": 2.8245
+      },
+      {
+        "sx": 1.319564,
+        "sy": 1.681466,
+        "u": 1.74125,
+        "v": 2.827329
+      }
+    ],
+    "note": "Pairs are retained jointly as the mapped polygon; the two ranges are marginal extrema, not independent choices."
+  },
+  "target_rows": [
+    {
+      "id": "H",
+      "label": "Horizontal drill-hole spacing",
+      "axis": "horizontal",
+      "span_px": 190.0,
+      "cross_axis_px": 0.0,
+      "interval_min_mm": 250.7172,
+      "interval_max_mm": 250.8986,
+      "interval_width_mm": 0.1814,
+      "gate_mm": 0.1,
+      "both_points_evidence": true,
+      "pixel_evidence_ok": true,
+      "signable_now": false,
+      "deficiency": "Possible interval width 0.1814 mm exceeds the 0.10 mm gate"
+    },
+    {
+      "id": "V",
+      "label": "Vertical drill-hole spacing",
+      "axis": "vertical",
+      "span_px": 190.0,
+      "cross_axis_px": 0.0,
+      "interval_min_mm": 318.9582,
+      "interval_max_mm": 319.4786,
+      "interval_width_mm": 0.5204,
+      "gate_mm": 0.1,
+      "both_points_evidence": true,
+      "pixel_evidence_ok": true,
+      "signable_now": false,
+      "deficiency": "Possible interval width 0.5204 mm exceeds the 0.10 mm gate"
+    }
+  ],
+  "candidate_rows": [
+    {
+      "id": "CD",
+      "label": "Black in-situ pair PA-PB (diagonal)",
+      "points": [
+        [
+          720.0,
+          500.0
+        ],
+        [
+          850.0,
+          620.0
+        ]
+      ],
+      "pixels": 176.92,
+      "eligible": true,
+      "excluded_reason": null,
+      "return_range_mm": [
+        264.671,
+        264.8408
+      ],
+      "worst_width_h_mm": 0.114,
+      "worst_width_v_mm": 0.1051,
+      "covers_after_return": null,
+      "chosen": false
+    },
+    {
+      "id": "CH",
+      "label": "Black in-situ pair PC-PD (horizontal)",
+      "points": [
+        [
+          120.0,
+          660.0
+        ],
+        [
+          260.0,
+          660.0
+        ]
+      ],
+      "pixels": 140.0,
+      "eligible": true,
+      "excluded_reason": null,
+      "return_range_mm": [
+        184.739,
+        184.8726
+      ],
+      "worst_width_h_mm": 0.0,
+      "worst_width_v_mm": 0.2579,
+      "covers_after_return": "horizontal",
+      "chosen": false
+    },
+    {
+      "id": "CV",
+      "label": "Black in-situ pair PE-PF (vertical)",
+      "points": [
+        [
+          520.0,
+          520.0
+        ],
+        [
+          520.0,
+          660.0
+        ]
+      ],
+      "pixels": 140.0,
+      "eligible": true,
+      "excluded_reason": null,
+      "return_range_mm": [
+        235.0219,
+        235.4053
+      ],
+      "worst_width_h_mm": 0.0969,
+      "worst_width_v_mm": 0.0,
+      "covers_after_return": "horizontal, vertical",
+      "chosen": true
+    },
+    {
+      "id": "COLD",
+      "label": "Old opening ruler ends PG-PH",
+      "points": [
+        [
+          60.0,
+          60.0
+        ],
+        [
+          210.0,
+          210.0
+        ]
+      ],
+      "pixels": 212.13,
+      "eligible": false,
+      "excluded_reason": "Position 60,60 matches old_endpoint_1@60,60; old ruler ends cannot be independent witnesses",
+      "return_range_mm": null,
+      "worst_width_h_mm": null,
+      "worst_width_v_mm": null,
+      "covers_after_return": null,
+      "chosen": false
+    }
+  ],
+  "commitment_rows": [
+    {
+      "target_id": "H",
+      "axis": "horizontal",
+      "label": "Horizontal drill-hole spacing",
+      "original_interval_mm": [
+        250.7172,
+        250.8986
+      ],
+      "original_width_mm": 0.1814,
+      "signable_from_original": false,
+      "promised_after_return": true,
+      "worst_post_return_width_mm": 0.0969,
+      "gate_mm": 0.1,
+      "can_commit": true,
+      "what_is_missing": "original interval width 0.1814 mm > 0.1"
+    },
+    {
+      "target_id": "V",
+      "axis": "vertical",
+      "label": "Vertical drill-hole spacing",
+      "original_interval_mm": [
+        318.9582,
+        319.4786
+      ],
+      "original_width_mm": 0.5204,
+      "signable_from_original": false,
+      "promised_after_return": true,
+      "worst_post_return_width_mm": 0.0,
+      "gate_mm": 0.1,
+      "can_commit": true,
+      "what_is_missing": "original interval width 0.5204 mm > 0.1"
+    }
+  ],
+  "assignment": {
+    "chosen_candidate_id": "CV",
+    "chosen": {
+      "candidate_id": "CV",
+      "label": "Black in-situ pair PE-PF (vertical)",
+      "points": [
+        [
+          520.0,
+          520.0
+        ],
+        [
+          520.0,
+          660.0
+        ]
+      ],
+      "pixel_delta_xy": [
+        0.0,
+        140.0
+      ],
+      "clamp_pixel_length": 140.0,
+      "possible_return_length_mm": [
+        235.0219,
+        235.4053
+      ],
+      "instruction": "Clamp the independent ruler between the two black in-situ positions CV (Black in-situ pair PE-PF (vertical)) at pixel [520.0, 520.0] and [520.0, 660.0] on the original grid; photograph the same grid again with both ends visible and report the single both-end actual length from the work card."
+    },
+    "promise": [
+      "horizontal",
+      "vertical"
+    ],
+    "candidate_ranking": [
+      {
+        "id": "CV",
+        "covers": [
+          "horizontal",
+          "vertical"
+        ],
+        "worst_width_h_mm": 0.0969,
+        "worst_width_v_mm": 0.0,
+        "rank_score": [
+          2,
+          0.0031
+        ]
+      },
+      {
+        "id": "CH",
+        "covers": [
+          "horizontal"
+        ],
+        "worst_width_h_mm": 0.0,
+        "worst_width_v_mm": 0.2579,
+        "rank_score": [
+          1,
+          0.1
+        ]
+      },
+      {
+        "id": "CD",
+        "covers": [],
+        "worst_width_h_mm": 0.114,
+        "worst_width_v_mm": 0.1051,
+        "rank_score": [
+          0,
+          -1000000000.0
+        ]
+      }
+    ],
+    "reason": "This one clamp pair robustly covers BOTH hole distances: every compatible return reading keeps each interval within the gate.",
+    "criterion": "For each candidate, sweep every return length its segment could report over the original feasible pair region; a target axis is promised only when its post-return interval width stays <= the gate for ALL such readings."
+  },
+  "contradiction": null,
+  "old_endpoint_guard": {
+    "old_order_endpoints": [
+      [
+        60.0,
+        60.0
+      ],
+      [
+        210.0,
+        210.0
+      ]
+    ],
+    "match_tolerance_px": 2.0,
+    "excluded_candidates": [
+      "COLD"
+    ]
+  },
+  "decision": {
+    "usable": true,
+    "reason": "This one clamp pair robustly covers BOTH hole distances: every compatible return reading keeps each interval within the gate."
+  },
+  "legend": "Lengths use one shared pair (sx, sy): dx*sx and dy*sy combined by a right angle. The clamp choice is the single pair of black in-situ positions whose every possible return reading keeps each promised hole distance inside the 0.10 mm interval gate."
+}
